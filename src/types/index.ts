@@ -12,6 +12,16 @@ export interface ScreenshotOptions {
   selector?: string;
   /** Timeout in milliseconds (default: 30000) */
   timeout: number;
+  /** Screenshot width in pixels (default: 1920) */
+  width?: number;
+  /** Screenshot height in pixels (default: 1080) */
+  height?: number;
+  /**
+   * Vertical position of target text in screenshot (0.0 - 1.0)
+   * 0.0 = target at top edge, 1.0 = target at bottom edge
+   * Default: 0.5 (centered)
+   */
+  anchor?: number;
 }
 
 /**
