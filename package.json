@@ -40,7 +40,11 @@
     },
     "transform": {
       "^.+\\.tsx?$": ["ts-jest", {
-        "useESM": true
+        "useESM": true,
+        "isolatedModules": true,
+        "diagnostics": {
+          "ignoreCodes": [151002]
+        }
       }]
     }
   }
