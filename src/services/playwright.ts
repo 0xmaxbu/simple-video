@@ -120,15 +120,22 @@ async function locateAndScreenshot(
     });
     const clipRegion = calculateClipRegion(box.y, box.height, height, anchor, pageHeight, width);
 
+    // Scroll to the clip region top
     await page.evaluate((y) => {
       // @ts-ignore - evaluated in browser context
       window.scrollTo(0, y);
     }, clipRegion.y);
 
+    // After scrolling, clip region starts at y=0 relative to viewport
+    const viewportClipRegion = {
+      ...clipRegion,
+      y: 0,
+    };
+
     await page.screenshot({
       path: output,
       fullPage: false,
-      clip: clipRegion,
+      clip: viewportClipRegion,
     });
   } catch (err) {
     if (err instanceof ScreenshotError) {
