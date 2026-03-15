@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "server",
+  "dolt_database": "simple_video",
+  "project_id": "7a9e56bc-68cf-4295-a592-0b2987bc9769"
+}
