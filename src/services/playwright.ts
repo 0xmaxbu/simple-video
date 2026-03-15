@@ -120,6 +120,11 @@ async function locateAndScreenshot(
     });
     const clipRegion = calculateClipRegion(box.y, box.height, height, anchor, pageHeight, width);
 
+    await page.evaluate((y) => {
+      // @ts-ignore - evaluated in browser context
+      window.scrollTo(0, y);
+    }, clipRegion.y);
+
     await page.screenshot({
       path: output,
       fullPage: false,
