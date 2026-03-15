@@ -2,3 +2,12 @@
 # Dolt database files (added by bd init)
 .dolt/
 *.db
+
+# Node.js
+node_modules/
+dist/
+
+# Misc
+*.png
+*.jpg
+
