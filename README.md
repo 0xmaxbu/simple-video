@@ -30,6 +30,18 @@ simple-video screenshot <url> <text> [options]
 | `-o, --output <path>` | 输出文件路径 | `./screenshot.png` |
 | `-s, --selector <selector>` | CSS 选择器限定搜索范围 | - |
 | `-t, --timeout <ms>` | 等待超时（毫秒） | `30000` |
+| `-w, --width <pixels>` | 截图宽度 | `1920` |
+| `-h, --height <pixels>` | 截图高度 | `1080` |
+| `--anchor <value>` | 目标文字垂直位置 (0-1.0) | `0.5` |
+
+### anchor 参数说明
+
+`--anchor` 控制目标文字在截图中的垂直位置：
+- `0.0` - 目标文字在截图顶部
+- `0.5` - 目标文字在截图中间（默认）
+- `1.0` - 目标文字在截图底部
+
+截图区域会自动适应页面边界，确保不会超出页面范围。
 
 ### Examples
 
@@ -38,14 +50,19 @@ simple-video screenshot <url> <text> [options]
    simple-video screenshot https://example.com "Example Domain"
    ```
 
-2. 指定输出路径：
+2. 指定输出路径与尺寸：
    ```bash
-   simple-video screenshot https://example.com "Example Domain" -o ./result.png
+   simple-video screenshot https://example.com "Example Domain" -o ./result.png -w 1280 -h 720
    ```
 
-3. 使用 CSS 选择器限定范围并设置超时：
+3. 使用 CSS 选择器限定范围、设置超时并指定文字垂直位置：
    ```bash
-   simple-video screenshot https://example.com "Example Domain" -s "h1" -t 5000
+   simple-video screenshot https://example.com "Example Domain" -s "h1" -t 5000 --anchor 0.2
+   ```
+
+4. 组合使用：
+   ```bash
+   simple-video screenshot https://example.com "提交" -w 800 -h 600 --anchor 0.3
    ```
 
 ## Error Messages
